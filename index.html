@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Special Video ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; font-family: Arial, sans-serif; color: #fff;
+      background: linear-gradient(145deg, #25113d, #8b245c, #e36b78);
+    }
+    main {
+      width: min(100%, 520px); text-align: center; padding: 30px 22px;
+      border: 1px solid rgba(255,255,255,.28); border-radius: 24px;
+      background: rgba(255,255,255,.12); box-shadow: 0 18px 55px #16091f66;
+      backdrop-filter: blur(8px);
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(27px, 7vw, 38px); }
+    p { margin: 0 0 24px; line-height: 1.5; color: #ffeaf1; }
+    button {
+      border: 0; border-radius: 999px; padding: 15px 28px; cursor: pointer;
+      color: #8b245c; background: #fff; font-size: 17px; font-weight: 700;
+      box-shadow: 0 8px 22px #1b0b2444;
+    }
+    button:focus-visible { outline: 3px solid #ffd166; outline-offset: 4px; }
+    video {
+      display: none; width: 100%; margin-top: 24px; border-radius: 16px;
+      background: #000;
+    }
+    video.show { display: block; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>A Little Surprise ❤️</h1>
+    <p>Tap the button below to watch the video.</p>
+    <button id="openVideo" type="button">Click Here ❤️</button>
+    <video id="myVideo" controls playsinline preload="metadata">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support this video.
+    </video>
+  </main>
+  <script>
+    const button = document.getElementById('openVideo');
+    const video = document.getElementById('myVideo');
+    button.addEventListener('click', async () => {
+      video.classList.add('show');
+      button.textContent = 'Your Video ❤️';
+      try { await video.play(); } catch (e) { video.scrollIntoView({behavior:'smooth', block:'center'}); }
+    });
+  </script>
+</body>
+</html>
